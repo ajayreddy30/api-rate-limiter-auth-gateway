@@ -2,22 +2,49 @@ version: 2
 updates:
   - package-ecosystem: maven
     directory: /auth-service
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: maven
     directory: /product-service
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: maven
     directory: /api-gateway
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.springframework.cloud:spring-cloud-dependencies"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: docker
     directory: /auth-service
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker
     directory: /product-service
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker
     directory: /api-gateway
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: weekly
